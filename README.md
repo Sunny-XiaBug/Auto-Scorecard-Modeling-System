@@ -2,11 +2,19 @@
 
 一个可运行、可截图、可讲清楚的自动建模系统：既能做评分卡建模，也能展示稳定性监控和数据质量校验。
 
-## 页面概览
+## 内容概览
 
-![image-20260314153502293](/Users/sunnyxia/Library/Application Support/typora-user-images/image-20260314153502293.png)
+### 1. 首页总览
 
-![image-20260314153142682](/Users/sunnyxia/Library/Application Support/typora-user-images/image-20260314153142682.png)
+![首页总览](assets/screenshots/overview-home.png)
+
+### 2. 建模结果
+
+![建模结果](assets/screenshots/overview-modeling.png)
+
+### 3. 稳定性监控
+
+![稳定性监控](assets/screenshots/overview-monitoring.png)
 
 ## 项目背景
 

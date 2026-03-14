@@ -427,7 +427,6 @@ def render_hero() -> None:
     st.markdown(
         """
         <div class="bank-hero">
-            <div class="eyebrow">可直接展示的银行风控作品</div>
             <h1>自动评分卡建模、稳定性监控与数据质量校验平台</h1>
             <p>
                 这是一个轻量级的端到端风控智能分析系统。它将经典的银行评分卡流程转化为交互式应用，
@@ -489,11 +488,12 @@ def render_intro_cards() -> None:
 
 
 def render_section_header(title: str, description: str) -> None:
+    description_html = f"<p>{description}</p>" if description else ""
     st.markdown(
         f"""
         <div class="section-header">
             <h2>{title}</h2>
-            <p>{description}</p>
+            {description_html}
         </div>
         """,
         unsafe_allow_html=True,
@@ -898,8 +898,6 @@ def main() -> None:
     dataset_metadata = st.session_state.get("dataset_metadata", {})
     overview = summarize_dataset(dataset, target=DEFAULT_TARGET)
     feature_types = detect_feature_types(dataset, target=DEFAULT_TARGET)
-    distribution_df = target_distribution(dataset, DEFAULT_TARGET)
-    missing_df = missing_profile(dataset, top_n=8)
 
     render_section_header(
         "管理视角总览",
@@ -921,55 +919,6 @@ def main() -> None:
         metadata_cols[1].metric("可用样本", dataset_metadata.get("final_row_count", overview["rows"]))
         metadata_cols[2].metric("坏样本标签", dataset_metadata.get("positive_label", "未指定"))
         metadata_cols[3].metric("忽略字段数", len(dataset_metadata.get("ignored_columns", [])))
-
-    overview_chart_cols = st.columns([1.05, 1.05, 0.9])
-    with overview_chart_cols[0]:
-        overview_distribution_fig = px.bar(
-            distribution_df,
-            x="label_name",
-            y="count",
-            color="label_name",
-            text="ratio_pct",
-            color_discrete_map={"好样本 (0)": "#1E385B", "坏样本 (1)": "#8F6D2A"},
-            title="总览：样本标签分布",
-        )
-        overview_distribution_fig.update_traces(texttemplate="%{text:.2f}%", textposition="outside")
-        overview_distribution_fig.update_layout(showlegend=False, yaxis_title="样本数", xaxis_title="")
-        style_bank_figure(overview_distribution_fig)
-        st.plotly_chart(overview_distribution_fig, use_container_width=True)
-
-    with overview_chart_cols[1]:
-        overview_missing_fig = px.bar(
-            missing_df,
-            x="feature",
-            y="missing_pct",
-            color="missing_pct",
-            color_continuous_scale=["#E9E0CF", "#B49A63", "#8F6D2A"],
-            title="总览：高缺失字段",
-        )
-        overview_missing_fig.update_layout(xaxis_title="", yaxis_title="缺失率(%)", coloraxis_showscale=False)
-        style_bank_figure(overview_missing_fig)
-        st.plotly_chart(overview_missing_fig, use_container_width=True)
-
-    with overview_chart_cols[2]:
-        field_mix_df = pd.DataFrame(
-            {
-                "字段类型": ["数值字段", "类别字段"],
-                "数量": [overview["numeric_features"], overview["categorical_features"]],
-            }
-        )
-        field_mix_fig = px.pie(
-            field_mix_df,
-            names="字段类型",
-            values="数量",
-            hole=0.62,
-            color="字段类型",
-            color_discrete_map={"数值字段": "#1E385B", "类别字段": "#8F6D2A"},
-            title="总览：字段结构",
-        )
-        field_mix_fig.update_traces(textinfo="label+value", pull=[0.02, 0.02])
-        style_bank_figure(field_mix_fig)
-        st.plotly_chart(field_mix_fig, use_container_width=True)
 
     if uploaded_df is not None and not uploaded_df_error:
         render_section_header(
@@ -1036,6 +985,35 @@ def main() -> None:
             st.subheader("字段字典预览")
             st.dataframe(localize_field_dictionary(upload_field_dictionary), use_container_width=True, hide_index=True)
 
+    workflow_col, positioning_col = st.columns([1.3, 1])
+    with workflow_col:
+        render_workflow_box()
+    with positioning_col:
+        st.markdown(
+            """
+            <div class="section-card">
+                <div class="eyebrow">演示建议</div>
+                <h3>三分钟讲解顺序</h3>
+                <p>
+                    先讲数据全貌，再展示模型结果，然后强调稳定性监控和数据质量，最后用单客户评分收尾，最容易打动面试官。
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            """
+            <div class="section-card">
+                <div class="eyebrow">展示素材</div>
+                <h3>结果可直接截图</h3>
+                <p>
+                    所有 CSV、JSON 与 HTML 结果都统一写到 <code>outputs/</code>，一次运行即可同时满足作品展示和技术复核。
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
     tabs = st.tabs(
         [
             "项目简介",
@@ -1070,95 +1048,12 @@ def main() -> None:
 
     if live_result is not None:
         st.success("当前页面展示的是本次会话刚生成的结果，`outputs/` 下的演示产物也已同步刷新。")
-    elif saved_demo is not None:
-        st.info("当前展示的是 `outputs/` 中最近一次保存的演示快照。需要刷新结果时，直接点击左侧“启动完整建模流程”。")
 
     with brief_tab:
         render_section_header(
             "项目简介",
             "这个页面把银行风控常见的评分卡方法做成了一个轻量级小系统，重点展示建模能力之外的监控与治理意识。",
         )
-        left_col, right_col = st.columns([1.2, 1])
-        with left_col:
-            st.markdown(
-                """
-                <div class="section-card">
-                    <div class="eyebrow">能力覆盖</div>
-                    <h3>建模、监控、治理一页看完</h3>
-                    <p>
-                        系统覆盖从信贷风格样本生成、预处理、变量筛选、WOE 评分卡建模，到稳定性监控、数据质量校验、单客户评分解释的完整闭环。
-                    </p>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-            st.markdown(
-                """
-                <div class="section-card">
-                    <div class="eyebrow">面试定位</div>
-                    <h3>为什么它比 notebook 更有说服力</h3>
-                    <p>
-                        notebook 证明你会实验；小系统则证明你能组织流程、持久化结果、呈现指标，并理解模型上线后的漂移与质量控制。
-                    </p>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-        with right_col:
-            st.markdown(
-                """
-                <div class="section-card">
-                    <div class="eyebrow">适配岗位</div>
-                    <h3>适合哪些风控方向</h3>
-                    <p>
-                        适合银行风控、信用风险建模、评分卡开发、模型监控、数据管理与风险策略分析等强调可解释与流程意识的岗位。
-                    </p>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-            st.markdown(
-                """
-                <div class="section-card">
-                    <div class="eyebrow">展示顺序</div>
-                    <h3>最适合截图与讲解的路线</h3>
-                    <p>
-                        1）数据概览，2）建模结果，3）评分卡表，4）稳定性监控，5）数据质量，6）单客户评分。
-                        这条路径最符合面试官理解风控项目的顺序。
-                    </p>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-
-        workflow_col, positioning_col = st.columns([1.25, 1])
-        with workflow_col:
-            render_workflow_box()
-        with positioning_col:
-            st.markdown(
-                """
-                <div class="section-card">
-                    <div class="eyebrow">演示建议</div>
-                    <h3>三分钟讲解顺序</h3>
-                    <p>
-                        先讲数据全貌，再展示模型结果，然后强调稳定性监控和数据质量，最后用单客户评分收尾，最容易打动面试官。
-                    </p>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-            st.markdown(
-                """
-                <div class="section-card">
-                    <div class="eyebrow">展示素材</div>
-                    <h3>结果可直接截图</h3>
-                    <p>
-                        所有 CSV、JSON 与 HTML 结果都统一写到 <code>outputs/</code>，一次运行即可同时满足作品展示和技术复核。
-                    </p>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
 
     with overview_tab:
         render_section_header(
@@ -1167,6 +1062,7 @@ def main() -> None:
         )
         chart_col, missing_col = st.columns(2)
         with chart_col:
+            distribution_df = target_distribution(dataset, DEFAULT_TARGET)
             distribution_fig = px.bar(
                 distribution_df,
                 x="label_name",
@@ -1182,6 +1078,7 @@ def main() -> None:
             st.plotly_chart(distribution_fig, use_container_width=True)
 
         with missing_col:
+            missing_df = missing_profile(dataset, top_n=10)
             missing_fig = px.bar(
                 missing_df,
                 x="feature",
@@ -1382,7 +1279,7 @@ def main() -> None:
         elif result is None:
             render_section_header(
                 "单客户评分示例",
-                "这里展示的是默认演示快照，适合截图放到作品集中；如果想换样本实时评分，可以重新运行当前会话。",
+                "",
             )
             summary_df = saved_customer_demo["score_summary"]
             contribution_df = saved_customer_demo["contribution_table"]
@@ -1458,7 +1355,7 @@ def main() -> None:
     with outputs_tab:
         render_section_header(
             "输出文件",
-            "所有结果都会落到 `outputs/`，既方便 GitHub 展示，也方便你在本地复核流程细节。",
+            "所有结果都会落到 `outputs/`。",
         )
         render_artifact_list(output_dir)
         st.caption(
