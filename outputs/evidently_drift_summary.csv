@@ -1,0 +1,11 @@
+feature,column_type,stattest_name,drift_score,drift_detected,threshold
+loan_term,cat,Jensen-Shannon distance,0.014421,False,0.1
+income_stability,cat,Jensen-Shannon distance,0.017881,False,0.1
+utilization_rate,num,Wasserstein distance (normed),0.022976,False,0.1
+recent_inquiries_6m,num,Jensen-Shannon distance,0.024841,False,0.1
+residence_status,cat,Jensen-Shannon distance,0.025324,False,0.1
+delinquency_2y,num,Jensen-Shannon distance,0.034194,False,0.1
+monthly_income,num,Wasserstein distance (normed),0.042653,False,0.1
+credit_history_years,num,Wasserstein distance (normed),0.045323,False,0.1
+debt_to_income,num,Wasserstein distance (normed),0.052082,False,0.1
+open_accounts,num,Wasserstein distance (normed),0.058776,False,0.1

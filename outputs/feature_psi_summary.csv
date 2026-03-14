@@ -1,0 +1,11 @@
+feature,feature_type,psi,stability_level,reference_missing_rate,current_missing_rate
+debt_to_income,numerical,0.0127,Stable,0.0,0.0
+credit_history_years,numerical,0.0105,Stable,0.0,0.0
+utilization_rate,numerical,0.0091,Stable,0.0,0.0
+open_accounts,numerical,0.009,Stable,0.0,0.0
+residence_status,categorical,0.0051,Stable,0.0,0.0
+monthly_income,numerical,0.0034,Stable,0.0,0.0
+income_stability,categorical,0.0026,Stable,0.0,0.0
+recent_inquiries_6m,numerical,0.0018,Stable,0.0,0.0
+loan_term,categorical,0.0017,Stable,0.0,0.0
+delinquency_2y,numerical,0.0008,Stable,0.0,0.0

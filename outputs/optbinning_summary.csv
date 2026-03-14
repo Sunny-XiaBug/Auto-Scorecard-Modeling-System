@@ -1,0 +1,8 @@
+feature,status,strict_binning_enabled,n_splits,iv,js,splits
+debt_to_income,OPTIMAL,True,5,0.8206,0.0946,10.63 | 30.464999 | 39.555 | 50.129999 | 65.245003
+utilization_rate,OPTIMAL,True,5,0.3917,0.0469,15.515 | 25.145 | 49.475 | 64.779999 | 73.529999
+credit_history_years,OPTIMAL,True,5,0.3715,0.0415,2.55 | 9.95 | 17.45 | 23.150001 | 27.25
+delinquency_2y,OPTIMAL,True,2,0.0705,0.0088,0.5 | 1.5
+recent_inquiries_6m,OPTIMAL,True,4,0.0435,0.0054,0.5 | 1.5 | 2.5 | 3.25
+monthly_income,OPTIMAL,True,2,0.0171,0.0021,8550.5 | 9493.5
+open_accounts,OPTIMAL,True,4,0.01,0.0012,3.5 | 6.5 | 7.5 | 8.5

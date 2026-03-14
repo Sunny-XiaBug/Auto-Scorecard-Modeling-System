@@ -1,0 +1,11 @@
+feature,raw_value,points
+debt_to_income,68.98,-128.0
+delinquency_2y,1,-30.0
+utilization_rate,49.07,22.0
+loan_term,24m,16.0
+credit_history_years,14.2,9.0
+open_accounts,9,-7.0
+recent_inquiries_6m,2,-6.0
+monthly_income,15663.0,-2.0
+residence_status,family,2.0
+income_stability,缺失,-2.0

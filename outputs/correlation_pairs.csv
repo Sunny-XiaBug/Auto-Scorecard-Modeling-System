@@ -1,0 +1,5 @@
+feature_1,feature_2,correlation,kept_feature,kept_iv,dropped_feature,dropped_iv
+employment_years,age,0.8584,employment_years,0.344,age,0.3038
+credit_history_years,age,0.8282,credit_history_years,0.3712,age,0.3038
+credit_history_years,employment_years,0.7236,credit_history_years,0.3712,employment_years,0.344
+monthly_income,loan_amount,0.7184,monthly_income,0.134,loan_amount,0.1086

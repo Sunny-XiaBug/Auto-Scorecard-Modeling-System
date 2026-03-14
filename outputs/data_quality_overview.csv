@@ -1,0 +1,3 @@
+dataset_name,total_checks,passed_checks,failed_checks,pass_rate
+train_input,48,48,0,1.0
+test_input,48,48,0,1.0

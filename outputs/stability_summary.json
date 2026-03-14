@@ -1,0 +1,14 @@
+{
+  "overall_status": "Stable",
+  "score_psi": 0.0127,
+  "max_feature_psi": 0.0127,
+  "avg_feature_psi": 0.0057,
+  "unstable_feature_count": 0,
+  "drift_share": 0.0,
+  "dataset_drift": false,
+  "drifted_feature_count": 0,
+  "monitored_feature_count": 10,
+  "train_bad_rate": 0.1309,
+  "test_bad_rate": 0.1307,
+  "bad_rate_delta": -0.0002
+}

@@ -1,0 +1,17 @@
+{
+  "train_auc": 0.851,
+  "test_auc": 0.8212,
+  "train_ks": 0.5362,
+  "test_ks": 0.5348,
+  "average_precision": 0.4494,
+  "score_psi": 0.0127,
+  "max_feature_psi": 0.0127,
+  "drift_share": 0.0,
+  "stability_status": "Stable",
+  "train_quality_pass_rate": 1.0,
+  "test_quality_pass_rate": 1.0,
+  "classification_threshold": 0.107,
+  "train_rows": 3500,
+  "test_rows": 1500,
+  "selected_feature_count": 10
+}

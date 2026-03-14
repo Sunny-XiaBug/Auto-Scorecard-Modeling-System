@@ -1,0 +1,10 @@
+{
+  "source_name": "内置示例 CSV：example_credit_data.csv",
+  "target": "target",
+  "row_count": 5000,
+  "column_count": 18,
+  "input_metadata": {
+    "source_type": "example_csv",
+    "file_name": "example_credit_data.csv"
+  }
+}

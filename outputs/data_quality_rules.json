@@ -1,0 +1,85 @@
+{
+  "required_columns": [
+    "age",
+    "monthly_income",
+    "employment_years",
+    "credit_history_years",
+    "debt_to_income",
+    "utilization_rate",
+    "recent_inquiries_6m",
+    "delinquency_2y",
+    "open_accounts",
+    "existing_loans",
+    "loan_amount",
+    "loan_term",
+    "education_level",
+    "residence_status",
+    "application_channel",
+    "region_tier",
+    "income_stability",
+    "target"
+  ],
+  "label_values": [
+    0,
+    1
+  ],
+  "missing_rate_limit": 0.35,
+  "numeric_bounds": {
+    "age": {
+      "lower": 13.6,
+      "upper": 65.4,
+      "mostly": 0.98
+    },
+    "credit_history_years": {
+      "lower": -5.2,
+      "upper": 38.2,
+      "mostly": 0.98
+    },
+    "debt_to_income": {
+      "lower": -10.4622,
+      "upper": 97.7734,
+      "mostly": 0.98
+    },
+    "delinquency_2y": {
+      "lower": -0.6,
+      "upper": 3.6,
+      "mostly": 0.98
+    },
+    "employment_years": {
+      "lower": -6.0,
+      "upper": 36.0,
+      "mostly": 0.98
+    },
+    "existing_loans": {
+      "lower": -1.0,
+      "upper": 6.0,
+      "mostly": 0.98
+    },
+    "loan_amount": {
+      "lower": -54000.0,
+      "upper": 359000.0,
+      "mostly": 0.98
+    },
+    "monthly_income": {
+      "lower": -3771.263,
+      "upper": 55222.518,
+      "mostly": 0.98
+    },
+    "open_accounts": {
+      "lower": -1.6,
+      "upper": 16.6,
+      "mostly": 0.98
+    },
+    "recent_inquiries_6m": {
+      "lower": -1.0,
+      "upper": 6.0,
+      "mostly": 0.98
+    },
+    "utilization_rate": {
+      "lower": -14.6902,
+      "upper": 107.4863,
+      "mostly": 0.98
+    }
+  },
+  "target": "target"
+}

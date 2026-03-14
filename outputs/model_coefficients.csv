@@ -1,0 +1,11 @@
+feature_woe,feature,coefficient
+delinquency_2y_woe,delinquency_2y,1.2873846088321768
+recent_inquiries_6m_woe,recent_inquiries_6m,1.2859094467474688
+credit_history_years_woe,credit_history_years,1.1600974432583564
+debt_to_income_woe,debt_to_income,1.1439638723464998
+utilization_rate_woe,utilization_rate,1.1313064193155098
+loan_term_woe,loan_term,1.1156799167784015
+income_stability_woe,income_stability,1.0084646434830145
+open_accounts_woe,open_accounts,0.9571961081844381
+residence_status_woe,residence_status,0.8952549360923805
+monthly_income_woe,monthly_income,0.8940508540970846

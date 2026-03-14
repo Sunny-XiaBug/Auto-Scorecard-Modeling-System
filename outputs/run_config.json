@@ -1,0 +1,12 @@
+{
+  "target": "target",
+  "random_state": 42,
+  "use_optbinning": true,
+  "selection_config": {
+    "missing_rate_limit": 0.35,
+    "single_value_rate_limit": 0.95,
+    "iv_limit": 0.02,
+    "correlation_limit": 0.7,
+    "minimum_feature_count": 4
+  }
+}

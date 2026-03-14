@@ -1,0 +1,210 @@
+{
+  "feature_types": [
+    {
+      "feature": "application_channel",
+      "raw_dtype": "object",
+      "inferred_type": "categorical",
+      "missing_rate": 0.0,
+      "unique_count": 3
+    },
+    {
+      "feature": "education_level",
+      "raw_dtype": "object",
+      "inferred_type": "categorical",
+      "missing_rate": 0.0183,
+      "unique_count": 3
+    },
+    {
+      "feature": "income_stability",
+      "raw_dtype": "object",
+      "inferred_type": "categorical",
+      "missing_rate": 0.0314,
+      "unique_count": 3
+    },
+    {
+      "feature": "loan_term",
+      "raw_dtype": "object",
+      "inferred_type": "categorical",
+      "missing_rate": 0.0,
+      "unique_count": 3
+    },
+    {
+      "feature": "region_tier",
+      "raw_dtype": "object",
+      "inferred_type": "categorical",
+      "missing_rate": 0.0,
+      "unique_count": 3
+    },
+    {
+      "feature": "residence_status",
+      "raw_dtype": "object",
+      "inferred_type": "categorical",
+      "missing_rate": 0.0269,
+      "unique_count": 4
+    },
+    {
+      "feature": "age",
+      "raw_dtype": "int64",
+      "inferred_type": "numerical",
+      "missing_rate": 0.0,
+      "unique_count": 40
+    },
+    {
+      "feature": "credit_history_years",
+      "raw_dtype": "float64",
+      "inferred_type": "numerical",
+      "missing_rate": 0.0291,
+      "unique_count": 303
+    },
+    {
+      "feature": "debt_to_income",
+      "raw_dtype": "float64",
+      "inferred_type": "numerical",
+      "missing_rate": 0.05,
+      "unique_count": 2592
+    },
+    {
+      "feature": "delinquency_2y",
+      "raw_dtype": "int64",
+      "inferred_type": "numerical",
+      "missing_rate": 0.0,
+      "unique_count": 4
+    },
+    {
+      "feature": "employment_years",
+      "raw_dtype": "float64",
+      "inferred_type": "numerical",
+      "missing_rate": 0.038,
+      "unique_count": 31
+    },
+    {
+      "feature": "existing_loans",
+      "raw_dtype": "int64",
+      "inferred_type": "numerical",
+      "missing_rate": 0.0,
+      "unique_count": 7
+    },
+    {
+      "feature": "loan_amount",
+      "raw_dtype": "float64",
+      "inferred_type": "numerical",
+      "missing_rate": 0.0277,
+      "unique_count": 3281
+    },
+    {
+      "feature": "monthly_income",
+      "raw_dtype": "float64",
+      "inferred_type": "numerical",
+      "missing_rate": 0.028,
+      "unique_count": 3165
+    },
+    {
+      "feature": "open_accounts",
+      "raw_dtype": "int64",
+      "inferred_type": "numerical",
+      "missing_rate": 0.0,
+      "unique_count": 16
+    },
+    {
+      "feature": "recent_inquiries_6m",
+      "raw_dtype": "int64",
+      "inferred_type": "numerical",
+      "missing_rate": 0.0,
+      "unique_count": 9
+    },
+    {
+      "feature": "utilization_rate",
+      "raw_dtype": "float64",
+      "inferred_type": "numerical",
+      "missing_rate": 0.04,
+      "unique_count": 2702
+    }
+  ],
+  "numeric_features": [
+    "age",
+    "credit_history_years",
+    "debt_to_income",
+    "delinquency_2y",
+    "employment_years",
+    "existing_loans",
+    "loan_amount",
+    "monthly_income",
+    "open_accounts",
+    "recent_inquiries_6m",
+    "utilization_rate"
+  ],
+  "categorical_features": [
+    "application_channel",
+    "education_level",
+    "income_stability",
+    "loan_term",
+    "region_tier",
+    "residence_status"
+  ],
+  "fill_values": {
+    "age": 36.0,
+    "credit_history_years": 11.3,
+    "debt_to_income": 34.23,
+    "delinquency_2y": 0.0,
+    "employment_years": 13.0,
+    "existing_loans": 1.0,
+    "loan_amount": 92297.0,
+    "monthly_income": 14966.5,
+    "open_accounts": 7.0,
+    "recent_inquiries_6m": 1.0,
+    "utilization_rate": 40.19,
+    "application_channel": "缺失",
+    "education_level": "缺失",
+    "income_stability": "缺失",
+    "loan_term": "缺失",
+    "region_tier": "缺失",
+    "residence_status": "缺失"
+  },
+  "clipping_rules": {
+    "age": {
+      "lower": 13.5,
+      "upper": 57.5
+    },
+    "credit_history_years": {
+      "lower": -15.700000000000003,
+      "upper": 38.7
+    },
+    "debt_to_income": {
+      "lower": -21.479999999999997,
+      "upper": 90.84
+    },
+    "delinquency_2y": {
+      "lower": -1.5,
+      "upper": 2.5
+    },
+    "employment_years": {
+      "lower": -13.5,
+      "upper": 38.5
+    },
+    "existing_loans": {
+      "lower": -3.0,
+      "upper": 5.0
+    },
+    "loan_amount": {
+      "lower": -57197.75,
+      "upper": 252368.25
+    },
+    "monthly_income": {
+      "lower": -2754.625,
+      "upper": 34470.375
+    },
+    "open_accounts": {
+      "lower": -1.0,
+      "upper": 15.0
+    },
+    "recent_inquiries_6m": {
+      "lower": -0.5,
+      "upper": 3.5
+    },
+    "utilization_rate": {
+      "lower": -19.0475,
+      "upper": 100.3925
+    }
+  },
+  "target": "target"
+}
