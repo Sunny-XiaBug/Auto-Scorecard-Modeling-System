@@ -898,6 +898,8 @@ def main() -> None:
     dataset_metadata = st.session_state.get("dataset_metadata", {})
     overview = summarize_dataset(dataset, target=DEFAULT_TARGET)
     feature_types = detect_feature_types(dataset, target=DEFAULT_TARGET)
+    distribution_df = target_distribution(dataset, DEFAULT_TARGET)
+    missing_df = missing_profile(dataset, top_n=8)
 
     render_section_header(
         "管理视角总览",
@@ -919,6 +921,55 @@ def main() -> None:
         metadata_cols[1].metric("可用样本", dataset_metadata.get("final_row_count", overview["rows"]))
         metadata_cols[2].metric("坏样本标签", dataset_metadata.get("positive_label", "未指定"))
         metadata_cols[3].metric("忽略字段数", len(dataset_metadata.get("ignored_columns", [])))
+
+    overview_chart_cols = st.columns([1.05, 1.05, 0.9])
+    with overview_chart_cols[0]:
+        overview_distribution_fig = px.bar(
+            distribution_df,
+            x="label_name",
+            y="count",
+            color="label_name",
+            text="ratio_pct",
+            color_discrete_map={"好样本 (0)": "#1E385B", "坏样本 (1)": "#8F6D2A"},
+            title="总览：样本标签分布",
+        )
+        overview_distribution_fig.update_traces(texttemplate="%{text:.2f}%", textposition="outside")
+        overview_distribution_fig.update_layout(showlegend=False, yaxis_title="样本数", xaxis_title="")
+        style_bank_figure(overview_distribution_fig)
+        st.plotly_chart(overview_distribution_fig, use_container_width=True)
+
+    with overview_chart_cols[1]:
+        overview_missing_fig = px.bar(
+            missing_df,
+            x="feature",
+            y="missing_pct",
+            color="missing_pct",
+            color_continuous_scale=["#E9E0CF", "#B49A63", "#8F6D2A"],
+            title="总览：高缺失字段",
+        )
+        overview_missing_fig.update_layout(xaxis_title="", yaxis_title="缺失率(%)", coloraxis_showscale=False)
+        style_bank_figure(overview_missing_fig)
+        st.plotly_chart(overview_missing_fig, use_container_width=True)
+
+    with overview_chart_cols[2]:
+        field_mix_df = pd.DataFrame(
+            {
+                "字段类型": ["数值字段", "类别字段"],
+                "数量": [overview["numeric_features"], overview["categorical_features"]],
+            }
+        )
+        field_mix_fig = px.pie(
+            field_mix_df,
+            names="字段类型",
+            values="数量",
+            hole=0.62,
+            color="字段类型",
+            color_discrete_map={"数值字段": "#1E385B", "类别字段": "#8F6D2A"},
+            title="总览：字段结构",
+        )
+        field_mix_fig.update_traces(textinfo="label+value", pull=[0.02, 0.02])
+        style_bank_figure(field_mix_fig)
+        st.plotly_chart(field_mix_fig, use_container_width=True)
 
     if uploaded_df is not None and not uploaded_df_error:
         render_section_header(
@@ -984,35 +1035,6 @@ def main() -> None:
         with detail_right:
             st.subheader("字段字典预览")
             st.dataframe(localize_field_dictionary(upload_field_dictionary), use_container_width=True, hide_index=True)
-
-    workflow_col, positioning_col = st.columns([1.3, 1])
-    with workflow_col:
-        render_workflow_box()
-    with positioning_col:
-        st.markdown(
-            """
-            <div class="section-card">
-                <div class="eyebrow">演示建议</div>
-                <h3>三分钟讲解顺序</h3>
-                <p>
-                    先讲数据全貌，再展示模型结果，然后强调稳定性监控和数据质量，最后用单客户评分收尾，最容易打动面试官。
-                </p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-        st.markdown(
-            """
-            <div class="section-card">
-                <div class="eyebrow">展示素材</div>
-                <h3>结果可直接截图</h3>
-                <p>
-                    所有 CSV、JSON 与 HTML 结果都统一写到 <code>outputs/</code>，一次运行即可同时满足作品展示和技术复核。
-                </p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
 
     tabs = st.tabs(
         [
@@ -1109,6 +1131,35 @@ def main() -> None:
                 unsafe_allow_html=True,
             )
 
+        workflow_col, positioning_col = st.columns([1.25, 1])
+        with workflow_col:
+            render_workflow_box()
+        with positioning_col:
+            st.markdown(
+                """
+                <div class="section-card">
+                    <div class="eyebrow">演示建议</div>
+                    <h3>三分钟讲解顺序</h3>
+                    <p>
+                        先讲数据全貌，再展示模型结果，然后强调稳定性监控和数据质量，最后用单客户评分收尾，最容易打动面试官。
+                    </p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+            st.markdown(
+                """
+                <div class="section-card">
+                    <div class="eyebrow">展示素材</div>
+                    <h3>结果可直接截图</h3>
+                    <p>
+                        所有 CSV、JSON 与 HTML 结果都统一写到 <code>outputs/</code>，一次运行即可同时满足作品展示和技术复核。
+                    </p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
     with overview_tab:
         render_section_header(
             "数据概览",
@@ -1116,7 +1167,6 @@ def main() -> None:
         )
         chart_col, missing_col = st.columns(2)
         with chart_col:
-            distribution_df = target_distribution(dataset, DEFAULT_TARGET)
             distribution_fig = px.bar(
                 distribution_df,
                 x="label_name",
@@ -1132,7 +1182,6 @@ def main() -> None:
             st.plotly_chart(distribution_fig, use_container_width=True)
 
         with missing_col:
-            missing_df = missing_profile(dataset, top_n=10)
             missing_fig = px.bar(
                 missing_df,
                 x="feature",
